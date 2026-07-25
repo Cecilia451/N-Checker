@@ -1,0 +1,114 @@
+import tkinter as tk
+
+class NCheckerApp:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("N Checker")
+        self.root.geometry("450x400")
+        self.root.config(bg="#f0f0f0")
+
+        # Variables to hold user inputs
+        self.name_var = tk.StringVar()
+        self.age_var = tk.StringVar()
+        self.selected_color = tk.StringVar()
+
+        # Updated 5 colors: White, White-Yellow, Skin, Brown, Black
+        self.colors = ["#FFFFFF", "#FFFDD0", "#E0AC69", "#8C5830", "#000000"]
+        self.color_names = ["White", "White-Yellow", "Skin", "Brown", "Black"]
+
+        self.create_welcome_screen()
+
+    def clear_window(self):
+        for widget in self.root.winfo_children():
+            widget.destroy()
+
+    def create_welcome_screen(self):
+        self.clear_window()
+
+        title_label = tk.Label(self.root, text="Welcome to N Checker", font=("Arial", 20, "bold"), bg="#f0f0f0", fg="#333333")
+        title_label.pack(pady=30)
+
+        subtitle_label = tk.Label(self.root, text="Can you say the N-word", font=("Arial", 12), bg="#f0f0f0", fg="#666666")
+        subtitle_label.pack(pady=10) 
+
+        start_btn = tk.Button(self.root, text="Start", font=("Arial", 14, "bold"), bg="#4CAF50", fg="white", width=15, command=self.ask_name_age)
+        start_btn.pack(pady=40)
+
+    def ask_name_age(self):
+        self.clear_window()
+
+        tk.Label(self.root, text="Step 1: Personal Details", font=("Arial", 16, "bold"), bg="#f0f0f0").pack(pady=20)
+
+        # Name
+        tk.Label(self.root, text="Enter your name:", font=("Arial", 11), bg="#f0f0f0").pack(anchor="w", padx=50)
+        name_entry = tk.Entry(self.root, textvariable=self.name_var, font=("Arial", 11), width=30)
+        name_entry.pack(pady=5, padx=50)
+
+        # Age
+        tk.Label(self.root, text="Enter your age:", font=("Arial", 11), bg="#f0f0f0").pack(anchor="w", padx=50, pady=(10, 0))
+        age_entry = tk.Entry(self.root, textvariable=self.age_var, font=("Arial", 11), width=30)
+        age_entry.pack(pady=5, padx=50)
+
+        next_btn = tk.Button(self.root, text="Next", font=("Arial", 12, "bold"), bg="#2196F3", fg="white", width=12, command=self.ask_favorite_color)
+        next_btn.pack(pady=30)
+
+    def ask_favorite_color(self):
+        self.clear_window()
+
+        tk.Label(self.root, text="Step 2: Skin Colour", font=("Arial", 16, "bold"), bg="#f0f0f0").pack(pady=15)
+        tk.Label(self.root, text="Click on your skin colour below:", font=("Arial", 11), bg="#f0f0f0").pack(pady=5)
+
+        frame = tk.Frame(self.root, bg="#f0f0f0")
+        frame.pack(pady=20)
+
+        # Create clickable color boxes
+        for i, hex_code in enumerate(self.colors):
+            color_btn = tk.Button(
+                frame, 
+                bg=hex_code, 
+                width=6, 
+                height=3, 
+                relief="raised",
+                bd=3,
+                command=lambda c=self.color_names[i]: self.finish_checker(c)
+            )
+            color_btn.grid(row=0, column=i, padx=6)
+
+        # Labels underneath buttons for slight guidance
+        sub_frame = tk.Frame(self.root, bg="#f0f0f0")
+        sub_frame.pack(pady=5)
+        for i, name in enumerate(self.color_names):
+            tk.Label(sub_frame, text=name, font=("Arial", 8), bg="#f0f0f0", width=8).grid(row=0, column=i, padx=2)
+
+    def finish_checker(self, chosen_color):
+        self.selected_color.set(chosen_color)
+        name = self.name_var.get().strip()
+        
+        # Eligible colors: black or brown
+        eligible_colors = ["Brown", "Black"]
+
+        self.clear_window()
+
+        result_frame = tk.Frame(self.root, bg="#f0f0f0")
+        result_frame.pack(pady=50, padx=20)
+
+        greeting = f"Hello, {name}!" if name else "Hello!"
+        tk.Label(result_frame, text=greeting, font=("Arial", 14), bg="#f0f0f0").pack(pady=10)
+        tk.Label(result_frame, text=f"You chose: {chosen_color}", font=("Arial", 12, "italic"), bg="#f0f0f0", fg="#555555").pack(pady=5)
+
+        if chosen_color in eligible_colors:
+            output_msg = "Congratulation you can say the word...Nigger"
+            msg_color = "#2E7D32"
+        else:
+            output_msg = "Sorry, you cannot say the magical word"
+            msg_color = "#C62828"
+
+        tk.Label(result_frame, text=output_msg, font=("Arial", 14, "bold"), bg="#f0f0f0", fg=msg_color, wraplength=400).pack(pady=20)
+
+        restart_btn = tk.Button(self.root, text="Restart", font=("Arial", 11), bg="#757575", fg="white", width=10, command=self.create_welcome_screen)
+        restart_btn.pack(pady=10)
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = NCheckerApp(root)
+    root.mainloop()
